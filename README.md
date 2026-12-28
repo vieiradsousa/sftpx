@@ -4,8 +4,6 @@ A typed SFTP client for Python 3.10+ that is safe by default. It verifies host k
 atomically, and checks partial files before resuming them. It also has a module shaped like
 [pysftp](https://pypi.org/project/pysftp/) and a codemod for moving old programs over.
 
-Version 0.1.0 is not published on PyPI.
-
 ## Why
 
 pysftp's last release, 0.2.9, is from 2016. It runs `from paramiko import DSSKey` on import, and
@@ -21,11 +19,9 @@ sftpx is about the transfers themselves:
 
 ## Install
 
-From a checkout of this directory:
-
 ```sh
-pip install .            # sync client, needs paramiko 3.4 to 5.x
-pip install '.[async]'   # adds the asyncssh-based client
+pip install sftpx            # sync client, needs paramiko 3.4 to 5.x
+pip install 'sftpx[async]'   # adds the asyncssh-based client
 ```
 
 ## Quick start
