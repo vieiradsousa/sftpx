@@ -1,0 +1,49 @@
+name: Publish to PyPI
+
+# A published GitHub release uploads. A manual run only builds and tests.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: The tag must match the version
+        if: github.event_name == 'release'
+        run: test "v$(uvx --from toml-cli toml get --toml-path pyproject.toml project.version)" = "$GITHUB_REF_NAME"
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - name: Install the wheel and import it outside the source folder
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/venv"
+          uv pip install --python "$RUNNER_TEMP/venv" "$(ls "$PWD"/dist/*.whl)[async]"
+          cd "$RUNNER_TEMP" && venv/bin/python -c "import sftpx; print(sftpx.__version__)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  # A separate job, so that only the upload step can request a publishing token.
+  publish:
+    if: github.event_name == 'release'
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: dist*
+          merge-multiple: true
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "SFTP client with host-key verification on by default, atomic uploads and verified resume; includes a pysftp-shaped compatibility module"
 readme = "README.md"
 requires-python = ">=3.10"
+authors = [{ name = "vieiradsousa", email = "14282727+vieiradsousa@users.noreply.github.com" }]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 keywords = ["sftp", "ssh", "paramiko", "pysftp"]
