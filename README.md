@@ -253,8 +253,9 @@ The suite passed on macOS with these combinations:
 | 3.10, 3.12, 3.13 | 5.1.0 | 2.25.0 |
 | 3.12 | 4.0.0 | 2.25.0 |
 
-Not tested: Linux, Windows, SFTP servers other than OpenSSH 9.9 and paramiko's, high-latency
-networks, files above 40 MB, keyboard-interactive or two-factor login.
+GitHub Actions also runs the tests on Ubuntu (OpenSSH 10.2) and macOS with the newest paramiko and asyncssh.
+
+Not tested: Windows, SFTP servers other than OpenSSH and paramiko's, high-latency networks, files above 40 MB, keyboard-interactive or two-factor login.
 
 ## License
 
