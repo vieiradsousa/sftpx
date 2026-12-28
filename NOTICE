@@ -1,0 +1,6 @@
+sftpx
+
+The class, method, parameter and exception names in sftpx.compat follow the public
+interface of pysftp 0.2.9 (Copyright (c) 2014, Dundee Media & Technology, Inc,
+BSD 3-Clause License) so that existing programs keep working. The implementation is
+new; no pysftp source code is included.

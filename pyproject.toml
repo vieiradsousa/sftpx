@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sftpx"
+version = "0.1.0"
+description = "SFTP client with host-key verification on by default, atomic uploads and verified resume; includes a pysftp-shaped compatibility module"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["sftp", "ssh", "paramiko", "pysftp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: File Transfer Protocol (FTP)",
+  "Typing :: Typed",
+]
+dependencies = ["paramiko>=3.4,<6"]
+
+[project.urls]
+Repository = "https://github.com/vieiradsousa/sftpx"
+Issues = "https://github.com/vieiradsousa/sftpx/issues"
+Changelog = "https://github.com/vieiradsousa/sftpx/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+async = ["asyncssh>=2.18"]
+
+[dependency-groups]
+dev = [
+  "asyncssh>=2.18",
+  "mypy>=1.11",
+  "pytest>=8",
+  "pytest-timeout>=2.3",
+  "ruff>=0.6",
+  "types-paramiko>=3.4",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sftpx"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "benchmarks", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 60
+addopts = "-ra"
+filterwarnings = [
+  "error",
+  # Raised inside older paramiko and asyncssh releases when they import cryptography.
+  "ignore::cryptography.utils.CryptographyDeprecationWarning",
+]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "RUF", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"benchmarks/*" = ["S"]
